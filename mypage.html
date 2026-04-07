@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마이페이지 — 스튜디오 우당탕탕</title>
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+</head>
+<body>
+  <header class="nav"><div class="nav-inner"></div></header>
+
+  <div class="page-body">
+    <div class="page-header">
+      <div class="container">
+        <h1 class="page-header-title">마이페이지</h1>
+        <p class="page-header-desc">내 참여 현황과 프로필을 관리하세요.</p>
+      </div>
+    </div>
+
+    <div class="mypage-layout">
+      <!-- Profile Header -->
+      <div class="mypage-header">
+        <div class="mypage-avatar" id="mypageAvatar">U</div>
+        <div>
+          <div class="mypage-name" id="mypageName">이름</div>
+          <div class="mypage-email" id="mypageEmail">email@example.com</div>
+        </div>
+        <div style="margin-left:auto">
+          <button onclick="Auth.logout()" class="btn btn-ghost">로그아웃</button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="mypage-tabs">
+        <div class="mypage-tab active" data-panel="panelApplications">참여 신청 현황</div>
+        <div class="mypage-tab" data-panel="panelProfile">프로필 수정</div>
+      </div>
+
+      <!-- Panel: Applications -->
+      <div class="mypage-panel active" id="panelApplications">
+        <h3 style="font-size:16px;font-weight:700;margin-bottom:16px">참여 신청 내역</h3>
+        <div id="myApplications">
+          <!-- filled by JS -->
+        </div>
+        <div style="margin-top:24px;text-align:center">
+          <a href="projects.html?status=recruiting" class="btn btn-secondary">모집 중 프로젝트 보기</a>
+        </div>
+      </div>
+
+      <!-- Panel: Profile -->
+      <div class="mypage-panel" id="panelProfile">
+        <div style="background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border-light);padding:28px;max-width:480px">
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:20px">프로필 수정</h3>
+          <form id="profileForm">
+            <div class="form-group">
+              <label class="form-label">이름</label>
+              <input type="text" name="profileName" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">이메일</label>
+              <input type="email" name="profileEmail" class="form-input" readonly style="background:var(--surface-2);cursor:not-allowed" />
+              <p class="form-hint">이메일은 변경할 수 없습니다.</p>
+            </div>
+            <button type="submit" class="btn btn-primary">저장하기</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="logo">스튜디오 <span>우당탕탕</span></div></div>
+        <div class="footer-col"><h4>서비스</h4><a href="map.html">지도 탐색</a><a href="projects.html">프로젝트</a></div>
+        <div class="footer-col"><h4>계정</h4><a href="login.html">로그인</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 스튜디오 우당탕탕</span></div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/forms.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', initMypage);</script>
+</body>
+</html>

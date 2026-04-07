@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>로그인 — 스튜디오 우당탕탕</title>
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+</head>
+<body>
+  <header class="nav"><div class="nav-inner"></div></header>
+
+  <div class="page-body auth-page">
+    <div class="auth-card">
+      <div class="auth-card-logo">
+        <div class="logo-text">스튜디오 <span>우당탕탕</span></div>
+      </div>
+      <h2 class="auth-card-title">로그인</h2>
+      <p class="auth-card-desc">프로젝트 참여 신청을 위해 로그인해주세요.</p>
+
+      <div class="admin-hint">
+        <strong>데모 관리자 계정</strong><br>
+        이메일: admin@wudangtang.com<br>
+        비밀번호: admin1234
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label">이메일</label>
+          <input type="email" name="email" class="form-input" placeholder="example@email.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">비밀번호</label>
+          <input type="password" name="password" class="form-input" placeholder="비밀번호를 입력하세요" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top:8px">로그인</button>
+      </form>
+
+      <div class="auth-footer">
+        계정이 없으신가요? <a href="signup.html">회원가입</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/forms.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', initLogin);</script>
+</body>
+</html>

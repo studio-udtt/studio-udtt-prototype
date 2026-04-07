@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>프로젝트 상세 — 스튜디오 우당탕탕</title>
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/detail.css" />
+</head>
+<body>
+  <header class="nav"><div class="nav-inner"></div></header>
+
+  <div class="page-body" id="detailContent">
+    <!-- Hero -->
+    <div class="detail-hero" id="detailHero">
+      <div class="detail-hero-letter" id="heroLetter"></div>
+      <div class="detail-hero-overlay"></div>
+      <div class="detail-hero-content">
+        <div class="detail-hero-meta">
+          <div id="heroStatus"></div>
+          <span class="detail-hero-category" id="heroCategory"></span>
+        </div>
+        <h1 class="detail-hero-title" id="heroTitle"></h1>
+        <p class="detail-hero-subtitle" id="heroSubtitle"></p>
+      </div>
+    </div>
+
+    <!-- Breadcrumb -->
+    <div style="background:var(--surface);border-bottom:1px solid var(--border)">
+      <div class="container" style="padding-top:12px;padding-bottom:12px">
+        <a href="projects.html" style="font-size:13px;color:var(--text-muted)">← 프로젝트 목록으로</a>
+      </div>
+    </div>
+
+    <!-- Detail Layout -->
+    <div class="detail-layout">
+      <!-- Main -->
+      <div class="detail-main">
+        <!-- Info chips -->
+        <div class="detail-info-chips" id="infoChips"></div>
+
+        <!-- Gallery -->
+        <div class="detail-section">
+          <h2 class="detail-section-title">사진</h2>
+          <div class="gallery-grid" id="gallery"></div>
+        </div>
+
+        <!-- Description -->
+        <div class="detail-section">
+          <h2 class="detail-section-title">프로젝트 소개</h2>
+          <p class="detail-desc" id="projectDesc"></p>
+          <div class="detail-tags" id="projectTags"></div>
+        </div>
+
+        <!-- Story -->
+        <div class="detail-section" id="storySection">
+          <h2 class="detail-section-title">프로젝트 스토리</h2>
+          <p class="detail-desc" id="projectStory"></p>
+        </div>
+
+        <!-- Roles -->
+        <div class="detail-section">
+          <h2 class="detail-section-title">참여 역할</h2>
+          <div class="roles-list" id="rolesList"></div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="detail-section" id="reviewSection">
+          <h2 class="detail-section-title">참여자 후기</h2>
+          <div class="review-list" id="reviewList"></div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="detail-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-card-header"><h3>프로젝트 정보</h3></div>
+          <div class="sidebar-card-body" id="sidebarInfo"></div>
+          <div class="sidebar-cta" id="sidebarCta"></div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-body" style="text-align:center">
+            <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px">의뢰를 원하시나요?</p>
+            <a href="commission.html" class="btn btn-secondary btn-full">프로젝트 의뢰하기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apply Modal -->
+  <div class="modal-overlay" id="applyModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">참여 신청</h2>
+        <button class="modal-close">✕</button>
+      </div>
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:20px">
+        <strong id="applyProjectTitle"></strong> 프로젝트에 참여 신청합니다.
+      </p>
+      <form id="applyForm">
+        <div class="form-group">
+          <label class="form-label">참여 역할 <span class="required">*</span></label>
+          <select name="applyRole" id="applyRole" class="form-select" required>
+            <option value="">역할 선택</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">연락처 <span class="required">*</span></label>
+          <input type="tel" name="applyPhone" class="form-input" placeholder="010-0000-0000" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">지원 동기</label>
+          <textarea name="applyMessage" class="form-textarea" placeholder="이 프로젝트에 참여하고 싶은 이유와 관련 경험을 간략하게 작성해주세요."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg">신청 완료</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="logo">스튜디오 <span>우당탕탕</span></div></div>
+        <div class="footer-col"><h4>서비스</h4><a href="map.html">지도 탐색</a><a href="projects.html">프로젝트</a></div>
+        <div class="footer-col"><h4>계정</h4><a href="login.html">로그인</a><a href="signup.html">회원가입</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 스튜디오 우당탕탕</span></div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>

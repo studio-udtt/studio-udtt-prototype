@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>프로젝트 — 스튜디오 우당탕탕</title>
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/projects.css" />
+</head>
+<body>
+  <header class="nav"><div class="nav-inner"></div></header>
+
+  <div class="page-body">
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="container">
+        <h1 class="page-header-title">프로젝트</h1>
+        <p class="page-header-desc">우당탕탕이 진행한, 그리고 진행 중인 모든 공간 프로젝트입니다.</p>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <div class="container">
+        <span class="filter-label">상태</span>
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-status="all">전체</button>
+          <button class="filter-tab" data-status="recruiting">모집 중</button>
+          <button class="filter-tab" data-status="completed">완료</button>
+          <button class="filter-tab" data-status="planning">예정</button>
+        </div>
+        <div class="filter-sep"></div>
+        <select id="categoryFilter" class="filter-select">
+          <option value="all">모든 유형</option>
+          <option value="복합문화공간">복합문화공간</option>
+          <option value="공공미술">공공미술</option>
+          <option value="주거·업무공간">주거·업무공간</option>
+          <option value="도시농업·조경">도시농업·조경</option>
+          <option value="미디어아트·설치">미디어아트·설치</option>
+        </select>
+        <span class="filter-count" id="projectCount">6개의 프로젝트</span>
+      </div>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="projects-section">
+      <div class="container">
+        <div class="projects-grid" id="projectsGrid">
+          <!-- filled by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="logo">스튜디오 <span>우당탕탕</span></div></div>
+        <div class="footer-col"><h4>서비스</h4><a href="map.html">지도 탐색</a><a href="projects.html">프로젝트</a></div>
+        <div class="footer-col"><h4>계정</h4><a href="login.html">로그인</a><a href="signup.html">회원가입</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 스튜디오 우당탕탕</span></div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/projects.js"></script>
+  <script>
+    // Handle URL param for pre-filtering
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(location.search);
+      const status = params.get('status');
+      if (status) {
+        const tab = document.querySelector(`.filter-tab[data-status="${status}"]`);
+        if (tab) { tab.click(); }
+      }
+    });
+  </script>
+</body>
+</html>

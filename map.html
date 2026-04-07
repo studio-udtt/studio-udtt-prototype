@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>지도 탐색 — 스튜디오 우당탕탕</title>
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/map.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <header class="nav"><div class="nav-inner"></div></header>
+
+  <div class="page-body">
+    <div class="map-page">
+      <!-- Toolbar -->
+      <div class="map-toolbar">
+        <span class="map-toolbar-title">📍 프로젝트 지도</span>
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all">전체</button>
+          <button class="filter-btn" data-filter="recruiting">모집 중</button>
+          <button class="filter-btn" data-filter="completed">완료</button>
+          <button class="filter-btn" data-filter="planning">예정</button>
+        </div>
+        <div style="margin-left:auto; font-size:13px; color:var(--text-muted)">
+          마커를 클릭하면 프로젝트 정보를 확인할 수 있습니다
+        </div>
+      </div>
+
+      <!-- Map Body -->
+      <div class="map-body">
+        <div id="map"></div>
+
+        <!-- Side Panel -->
+        <div class="map-panel">
+          <div class="map-panel-header">
+            <h3>프로젝트 목록</h3>
+            <p id="panelCount">6개</p>
+          </div>
+          <div class="map-panel-list" id="panelList">
+            <!-- filled by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>
